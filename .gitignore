@@ -1,0 +1,8 @@
+out/
+*.bin
+*.elf
+*.map
+*.o
+*.lst
+*.sym
+.DS_Store
