@@ -1,5 +1,5 @@
 #include <genesis.h>
-#include <resources.h>
+#include <assassin.h>
 
 int main(bool hardReset)
 {
