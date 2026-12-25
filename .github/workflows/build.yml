@@ -1,4 +1,3 @@
-
 name: Build Mega Drive ROM
 
 on:
@@ -16,8 +15,13 @@ jobs:
       - name: Build Sega Mega Drive ROM
         run: |
           docker run --rm \
+            --user 0:0 \
             -v "$GITHUB_WORKSPACE:/m68k" \
             hldtux/docker-sgdk:v2.11
+
+      - name: Show generated files
+        run: |
+          find . -type f -name "*.bin"
 
       - name: Upload ROM
         uses: actions/upload-artifact@v4
