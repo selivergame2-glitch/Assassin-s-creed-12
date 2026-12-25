@@ -1,3 +1,4 @@
+
 name: Build Mega Drive ROM
 
 on:
@@ -7,21 +8,20 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Download project
+      - name: Get project files
         uses: actions/checkout@v4
 
-      - name: Install build tools
+      - name: Build Sega Mega Drive ROM
         run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential wget p7zip-full
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/m68k" \
+            hldtux/docker-sgdk:v2.11
 
-      - name: Download SGDK
-        run: |
-          wget -O sgdk.7z https://sourceforge.net/projects/sgdk/files/sgdk/2.11/sgdk211.7z/download
-          7z x sgdk.7z -osgdk
-
-      - name: Build ROM
-        run: |
-          find sgdk -name makefile.gen
-          echo "SGDK downloaded. Build configuration needs to match the installed SGDK layout."
+      - name: Upload ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: assassins-creed-megadrive-rom
+          path: out/rom.bin
+          if-no-files-found: error
